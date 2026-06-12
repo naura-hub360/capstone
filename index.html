@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ujima Pride — SACCO loan intelligence powered by Scout, Guardian, and Hunter agents." />
+  <title>Ujima Pride · SACCO Loan Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="savannah-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🦁</span>
+        <div>
+          <h1>Ujima Pride</h1>
+          <p class="brand-sub" id="brand-tagline">Agent Savannah · Live Pipeline</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <a href="ethics.html" class="nav-link">Ethics</a>
+        <a href="impact.html" class="nav-link">Impact</a>
+        <a href="journey.html" class="nav-link">The Journey</a>
+      </nav>
+      <div class="header-actions">
+        <span class="live-pill" id="data-source-pill">Sample Data</span>
+        <button type="button" class="btn btn-ghost" id="refresh-btn" title="Refresh from Google Sheets">
+          <span class="btn-icon">↻</span> Refresh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero metrics -->
+    <section class="metrics-strip" aria-label="Key metrics">
+      <article class="metric-card">
+        <span class="metric-label">Applications Today</span>
+        <span class="metric-value" id="metric-total">—</span>
+        <span class="metric-delta" id="metric-total-sub">from Google Sheets</span>
+      </article>
+      <article class="metric-card accent-gold">
+        <span class="metric-label">Female Vendor Approvals</span>
+        <span class="metric-value" id="metric-vendor">—</span>
+        <span class="metric-delta positive">Target: +37% vs baseline</span>
+      </article>
+      <article class="metric-card accent-green">
+        <span class="metric-label">Guardian Auto-Approved</span>
+        <span class="metric-value" id="metric-auto">—</span>
+        <span class="metric-delta">≤ KES 15,000 tier</span>
+      </article>
+      <article class="metric-card accent-red">
+        <span class="metric-label">Escalated to Hunter</span>
+        <span class="metric-value" id="metric-hunter">—</span>
+        <span class="metric-delta">Human-in-loop queue</span>
+      </article>
+    </section>
+
+    <!-- Pipeline visualization -->
+    <section class="pipeline-section">
+      <h2 class="section-title">The Pride Pipeline</h2>
+      <p class="section-desc">Google Form intake → Sheets → Make.com agents → this dashboard</p>
+      <div class="pipeline-track" role="list">
+        <div class="pipeline-node" data-stage="intake" role="listitem">
+          <div class="node-icon">📋</div>
+          <div class="node-body">
+            <strong>Google Forms</strong>
+            <span>Sacco submits for client</span>
+            <span class="node-count" id="count-intake">0</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-node scout" data-stage="scout" role="listitem">
+          <div class="node-icon">🔭</div>
+          <div class="node-body">
+            <strong>Scout Agent</strong>
+            <span>Literacy · harvest cycles</span>
+            <span class="node-count" id="count-scout">0</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-node guardian" data-stage="guardian" role="listitem">
+          <div class="node-icon">🛡️</div>
+          <div class="node-body">
+            <strong>Guardian Agent</strong>
+            <span>Tier-1 triage · risk flags</span>
+            <span class="node-count" id="count-guardian">0</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-node hunter" data-stage="hunter" role="listitem">
+          <div class="node-icon">🎯</div>
+          <div class="node-body">
+            <strong>Hunter Agent</strong>
+            <span>Officer briefings</span>
+            <span class="node-count" id="count-hunter">0</span>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-node complete" data-stage="complete" role="listitem">
+          <div class="node-icon">✓</div>
+          <div class="node-body">
+            <strong>Decision</strong>
+            <span>Approved · denied · review</span>
+            <span class="node-count" id="count-complete">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Applications table -->
+      <section class="panel applications-panel">
+        <div class="panel-header">
+          <h2>Loan Applications</h2>
+          <div class="panel-tools">
+            <input type="search" id="search-input" class="search-input" placeholder="Search client, county, occupation…" aria-label="Search applications" />
+            <select id="filter-stage" class="filter-select" aria-label="Filter by stage">
+              <option value="">All stages</option>
+              <option value="intake">Intake</option>
+              <option value="scout">Scout</option>
+              <option value="guardian">Guardian</option>
+              <option value="hunter">Hunter</option>
+              <option value="complete">Complete</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="applications-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Occupation</th>
+                <th>Amount</th>
+                <th>Stage</th>
+                <th>Scout</th>
+                <th>Guardian</th>
+                <th>Hunter</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="applications-body">
+              <tr><td colspan="9" class="loading-cell">Loading pride data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Detail drawer -->
+      <aside class="panel detail-panel" id="detail-panel" aria-live="polite">
+        <div class="detail-empty" id="detail-empty">
+          <span class="detail-empty-icon">👆</span>
+          <p>Select an application to view the full agent trail — Scout literacy signals, Guardian risk flags, and Hunter briefing packets.</p>
+        </div>
+        <div class="detail-content hidden" id="detail-content"></div>
+      </aside>
+    </div>
+
+    <!-- Activity feed -->
+    <section class="panel activity-panel">
+      <h2>Agent Activity Feed</h2>
+      <ul class="activity-feed" id="activity-feed" aria-label="Recent agent actions"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Ujima Pride · Capstone Phase 4 — Agent Savannah · Google Forms · Sheets · Make.com · GitHub Pages</p>
+    <p class="footer-note">Data sovereignty: all PII processing aligned with Kenya DPA 2022 · AWS Africa region</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
